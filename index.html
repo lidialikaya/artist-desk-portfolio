@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e7dac9">
+  <meta name="description" content="Lidia Likaya’s interactive studio — a pop-up portfolio of worlds, objects, art and experiments.">
+  <title>Lidia’s Atelier — Interactive Portfolio</title>
+  <link rel="preload" href="pop-up.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalogue.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#portfolio-book">Skip to the portfolio</a>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="Lidia’s Atelier home"><span class="brand-mark">L<span>✳</span></span><span>Lidia’s<br><i>Atelier</i></span></a>
+  <nav aria-label="Main navigation">
+    <button data-open="catalogue">Work</button>
+    <button data-open="about">About</button>
+    <button data-open="sketch">Play</button>
+    <button data-open="contact">Contact</button>
+  </nav>
+  <div class="header-tools">
+    <button id="sound-toggle" class="sound-toggle" aria-pressed="false" aria-label="Turn sound effects on"><span aria-hidden="true" class="sound-icon">♪</span><span class="sound-word">Sound off</span></button>
+    <button id="help-button" class="round-button" aria-label="How to explore">?</button>
+  </div>
+</header>
+<main id="home">
+  <section class="atelier-scene" aria-labelledby="scene-title">
+    <div class="intro">
+      <div class="intro-text">
+        <p class="eyebrow">LIDIA LIKAYA · 3D ARTIST</p>
+        <h1 id="scene-title">Little things.<br><em>Entire worlds.</em></h1>
+        <p>Make yourself at home. Explore the objects, turn the pages, and discover the worlds I make.</p>
+      </div>
+      <div class="intro-side"><span class="mini-flower" aria-hidden="true">✿</span><span>Pick up an object<br>to discover what’s inside.</span></div>
+    </div>
+
+    <div class="desk" aria-label="Interactive artist’s desk">
+      <div class="desk-grain" aria-hidden="true"></div>
+      <div class="desk-grid">
+
+        <div class="wing left-wing" aria-label="Objects on the left">
+          <button class="desk-object polaroid" data-open="about" aria-label="Polaroid — about me">
+            <span class="object-art sprite sprite-0" aria-hidden="true"></span><span class="object-tag">About me <span>↗</span></span>
+          </button>
+          <button class="desk-object theatre" data-open="theatre" aria-label="Miniature theatre — stage design">
+            <span class="object-art sprite sprite-2" aria-hidden="true"></span><span class="object-tag">Stage design <span>↗</span></span>
+          </button>
+          <button class="desk-object palette" data-open="paint" aria-label="Paint palette — coloring playground">
+            <span class="object-art sprite sprite-5" aria-hidden="true"></span><span class="object-tag">Color & play <span>↗</span></span>
+          </button>
+        </div>
+
+        <section class="book-area" id="portfolio-book" aria-label="Interactive portfolio pop-up book" tabindex="-1">
+          <div class="book-ribbon" aria-hidden="true"></div>
+          <div class="book-body">
+            <div class="paper-spread" id="paper-spread">
+              <div class="book-stage" aria-live="polite">
+                <div class="cover-stage" id="cover-stage">
+                  <img src="pop-up.webp" alt="A hand-crafted pop-up paper theatre with terracotta arches, green botanical ferns, a blue sky and golden moon" width="1200" height="800" fetchpriority="high">
+                </div>
+                <div class="chapter-stage" id="chapter-stage" hidden>
+                  <div class="chapter-papers" id="chapter-papers"></div>
+                </div>
+                <div class="page-turn" id="page-turn" aria-hidden="true"></div>
+              </div>
+              <div class="book-description">
+                <div>
+                  <p class="chapter-kicker" id="chapter-kicker">THE PORTFOLIO BOOK</p>
+                  <h2 id="chapter-title">An atlas of imagination</h2>
+                  <p id="chapter-description">From tiny objects to immersive worlds — open a chapter to explore the work.</p>
+                </div>
+                <button class="primary-button" id="chapter-open">Open the book <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+            <div class="book-controls" aria-label="Turn pages">
+              <button class="page-arrow" id="prev-page" aria-label="Previous page" disabled>←</button>
+              <div class="chapter-jump" id="chapter-jump" aria-label="Chapters"></div>
+              <span class="page-number" id="page-number">Cover</span>
+              <button class="page-arrow" id="next-page" aria-label="Next page">→</button>
+            </div>
+          </div>
+          <div class="book-hint">TURN THE PAGES <span aria-hidden="true">↗</span></div>
+        </section>
+
+        <div class="wing right-wing" aria-label="Objects on the right">
+          <button class="desk-object camera" data-open="animation" aria-label="Film camera — animation">
+            <span class="object-art sprite sprite-1" aria-hidden="true"></span><span class="object-tag">Motion <span>↗</span></span>
+          </button>
+          <button class="desk-object plant" data-open="plant" aria-label="Plant — grow a little garden">
+            <span class="object-art sprite sprite-3" aria-hidden="true"></span><span class="object-tag">Grow something <span>↗</span></span>
+          </button>
+          <button class="desk-object letter" data-open="contact" aria-label="Envelope — contact">
+            <span class="object-art sprite sprite-6" aria-hidden="true"></span><span class="object-tag">Say hello <span>↗</span></span>
+          </button>
+        </div>
+
+        <div class="desk-bottom">
+          <button class="desk-object notebook" data-open="sketch" aria-label="Sketchbook — draw and sketch">
+            <span class="object-art sprite sprite-4" aria-hidden="true"></span><span class="object-tag">Sketchbook <span>↗</span></span>
+          </button>
+          <div class="desk-note" aria-hidden="true"><span>Everything starts</span><br><em>with a little curiosity.</em><span class="note-doodle">✶</span></div>
+          <button class="desk-object bloom" data-open="garden" aria-label="Lisianthus flower — botanical projects">
+            <span class="object-art sprite sprite-7" aria-hidden="true"></span><span class="object-tag">The garden <span>↗</span></span>
+          </button>
+        </div>
+      </div>
+      <div class="desk-lip" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Made with curiosity · Lidia Likaya</span>
+  <a href="https://lidialikaya.artstation.com/" target="_blank" rel="noopener noreferrer">Full ArtStation portfolio ↗</a>
+</footer>
+
+<dialog id="catalogue-dialog" class="dialog catalogue-dialog" aria-labelledby="catalogue-title">
+  <div class="dialog-head">
+    <div><p class="eyebrow">THE PORTFOLIO · PROJECTS</p><h2 id="catalogue-title">All work</h2></div>
+    <button class="close-dialog" aria-label="Close catalogue">×</button>
+  </div>
+  <div class="catalogue-toolbar">
+    <label class="search-field"> <span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search projects…" aria-label="Search projects"></label>
+    <span id="result-count" role="status"></span>
+  </div>
+  <div class="filter-bar" id="filter-bar" aria-label="Filter projects"></div>
+  <div class="project-grid" id="project-grid"></div>
+  <p id="no-projects" hidden>No projects match your search. Try a different word or category.</p>
+  <p class="catalogue-foot"><a href="https://lidialikaya.artstation.com/" target="_blank" rel="noopener noreferrer">View full portfolio on ArtStation ↗</a></p>
+</dialog>
+
+<dialog id="about-dialog" class="dialog small-dialog" aria-labelledby="about-title">
+  <button class="close-dialog" aria-label="Close about">×</button>
+  <div class="about-layout">
+    <div class="object-art sprite sprite-0 about-image" aria-hidden="true"></div>
+    <div><p class="eyebrow">HELLO, I’M</p><h2 id="about-title">Lidia Likaya.</h2><p class="lead">A 3D artist exploring worlds through environments, architecture, objects, illustration, animation and immersive experiences.</p><p>This atelier brings those different disciplines together in one playful space.</p><div class="dialog-links"><a class="primary-button" href="https://lidialikaya.artstation.com/resume" target="_blank" rel="noopener noreferrer">View artist résumé ↗</a><button data-open="catalogue" class="secondary-button">Explore my work</button></div></div>
+  </div>
+</dialog>
+
+<dialog id="play-dialog" class="dialog play-dialog" aria-labelledby="play-title">
+  <div class="dialog-head"><div><p class="eyebrow">THE CREATIVE PLAYGROUND</p><h2 id="play-title">Make a little art</h2></div><button class="close-dialog" aria-label="Close playground">×</button></div>
+  <p id="play-instruction">Choose a color and draw something. The canvas works with mouse, touch or a stylus.</p>
+  <div class="paint-toolbar" aria-label="Drawing controls">
+    <div id="paint-colors" class="paint-colors" aria-label="Choose brush color"></div>
+    <label class="brush-control">Brush <input id="brush-size" type="range" min="2" max="28" value="8"></label>
+    <button class="secondary-button" id="clear-canvas">Clear</button>
+    <button class="secondary-button" id="template-toggle">Coloring page</button>
+    <button class="secondary-button" id="save-drawing">Save image</button>
+  </div>
+  <div class="drawing-paper"><canvas id="drawing" width="1000" height="620" aria-label="Drawing canvas" tabindex="0">Drawing requires a browser with canvas support.</canvas></div>
+  <p class="small-note">Your drawing stays on your device. Saving downloads a PNG.</p>
+</dialog>
+
+<dialog id="plant-dialog" class="dialog small-dialog plant-dialog" aria-labelledby="plant-title">
+  <button class="close-dialog" aria-label="Close growing experience">×</button>
+  <p class="eyebrow">A LITTLE MOMENT OF GROWTH</p><h2 id="plant-title">Let something bloom.</h2>
+  <div class="grow-scene" aria-hidden="true"><div class="grow-sun"></div><div class="grow-stem"><span class="grow-leaf leaf-one"></span><span class="grow-leaf leaf-two"></span><span class="grow-leaf leaf-three"></span><span class="grow-petal">✿</span></div><div class="grow-pot"></div></div>
+  <p id="grow-status" role="status">A tiny seed is waiting for you.</p>
+  <div class="grow-progress" id="grow-progress" aria-label="Growth progress"></div>
+  <div class="dialog-links"><button id="water-plant" class="primary-button">Water the plant <span>✦</span></button><button id="reset-plant" class="secondary-button">Start over</button></div>
+  <button class="text-button" data-open="garden">Explore botanical artwork ↗</button>
+</dialog>
+
+<dialog id="contact-dialog" class="dialog small-dialog contact-dialog" aria-labelledby="contact-title">
+  <button class="close-dialog" aria-label="Close contact">×</button>
+  <div class="object-art sprite sprite-6 contact-image" aria-hidden="true"></div>
+  <p class="eyebrow">A LETTER FROM THE ATELIER</p><h2 id="contact-title">Let’s make something.</h2>
+  <p>Have a world, a story, or an idea you’d like to bring to life? I’d love to hear from you.</p>
+  <div class="dialog-links"><a class="primary-button" href="mailto:lidialikaya@msn.com">Send a letter ↗</a><a class="secondary-button" href="https://www.artstation.com/lidialikaya" target="_blank" rel="noopener noreferrer">ArtStation ↗</a></div>
+  <p class="contact-email">lidialikaya@msn.com</p>
+</dialog>
+
+<dialog id="help-dialog" class="dialog small-dialog help-dialog" aria-labelledby="help-title">
+  <button class="close-dialog" aria-label="Close instructions">×</button>
+  <p class="eyebrow">WELCOME TO THE ATELIER</p><h2 id="help-title">Explore at your own pace.</h2>
+  <div class="help-steps">
+    <p><span>01</span> Tap any object to reveal a little part of my world.</p>
+    <p><span>02</span> Turn the book’s pages to discover all eight project categories.</p>
+    <p><span>03</span> Try coloring, drawing, or growing a tiny plant.</p>
+  </div>
+  <button class="primary-button close-dialog">Let’s explore <span>↗</span></button>
+</dialog>
+<noscript><p class="noscript">For the interactive studio, enable JavaScript. You can still browse <a href="https://lidialikaya.artstation.com/">Lidia’s ArtStation portfolio</a>.</p></noscript>
+</body>
+</html>
